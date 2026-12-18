@@ -1,5 +1,11 @@
-import { Stack } from "expo-router";
+import { Stack } from 'expo-router';
 
+// Navegador principal: as telas empilham umas sobre as outras.
+// Cada arquivo em src/app/ já é uma rota; aqui só ajustamos as opções.
 export default function RootLayout() {
-  return <Stack />;
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="item/[id]" options={{ headerShown: true, title: 'Detalhes' }} />
+    </Stack>
+  );
 }
