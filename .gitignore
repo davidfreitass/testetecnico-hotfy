@@ -44,3 +44,6 @@ example
 
 # variáveis de ambiente
 .env
+
+# notas de trabalho entre o David e o Claude (não vai para o GitHub)
+CLAUDE.md
