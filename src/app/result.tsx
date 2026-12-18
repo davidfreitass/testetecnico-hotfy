@@ -1,19 +1,59 @@
-import { Link } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
+
+import { ItemCard } from '@/components/ItemCard';
+import { PrimaryButton } from '@/components/PrimaryButton';
+import { Screen } from '@/components/Screen';
+import { colors, spacing } from '@/constants/theme';
+import { useRecommendation } from '@/hooks/useRecommendation';
 
 export default function ResultScreen() {
+  const state = useRecommendation();
+
+  if (state.status === 'loading') {
+    return (
+      <Screen>
+        <ActivityIndicator color={colors.primary} />
+      </Screen>
+    );
+  }
+
+  if (state.status === 'empty') {
+    return (
+      <Screen>
+        <Text style={styles.title}>Você ainda não fez o quiz.</Text>
+        <PrimaryButton label="Fazer o quiz" onPress={() => router.replace('/quiz')} />
+      </Screen>
+    );
+  }
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Resultado (em construção)</Text>
-      <Link href={{ pathname: '/item/[id]', params: { id: 'ak47-redline' } }}>
-        Ver detalhes da AK-47 | Redline
-      </Link>
-      <Link href="/home">Ir para a Home</Link>
-    </View>
+    <Screen>
+      <FlatList
+        data={state.results}
+        keyExtractor={(entry) => entry.item.id}
+        ListHeaderComponent={<Text style={styles.title}>Seu loadout ideal</Text>}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        renderItem={({ item: entry, index }) => (
+          <ItemCard
+            item={entry.item}
+            featured={index === 0}
+            onPress={() => router.push({ pathname: '/item/[id]', params: { id: entry.item.id } })}
+          />
+        )}
+        ListFooterComponent={
+          <View style={styles.footer}>
+            <PrimaryButton label="Ir para a Home" onPress={() => router.replace('/home')} />
+            <PrimaryButton label="Refazer o quiz" variant="ghost" onPress={() => router.replace('/quiz')} />
+          </View>
+        }
+      />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
-  title: { fontSize: 24, fontWeight: '600' },
+  title: { color: colors.text, fontSize: 28, fontWeight: '800', marginBottom: spacing.lg },
+  separator: { height: spacing.md },
+  footer: { marginTop: spacing.lg, gap: spacing.sm },
 });

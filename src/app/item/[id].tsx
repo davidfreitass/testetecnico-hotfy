@@ -1,18 +1,65 @@
 import { useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { PrimaryButton } from '@/components/PrimaryButton';
+import { Screen } from '@/components/Screen';
+import { colors, radius, spacing } from '@/constants/theme';
+import { ITEMS } from '@/data/items';
 
 export default function ItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const item = ITEMS.find((candidate) => candidate.id === id);
+
+  if (item === undefined) {
+    return (
+      <Screen>
+        <Text style={styles.name}>Item não encontrado.</Text>
+      </Screen>
+    );
+  }
+
+  // Abre o site do parceiro dentro do app (aba do navegador do sistema).
+  async function openPartner() {
+    if (item === undefined) return;
+    await WebBrowser.openBrowserAsync(item.url);
+  }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Detalhe (em construção)</Text>
-      <Text>Item: {id}</Text>
-    </View>
+    <Screen>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={[styles.hero, { backgroundColor: item.accentColor }]} />
+        <Text style={styles.meta}>
+          {item.category} · {item.kind === 'skin' ? 'Skin' : 'Periférico'}
+        </Text>
+        <Text style={styles.name}>{item.name}</Text>
+        <Text style={styles.description}>{item.description}</Text>
+
+        <View style={styles.infoBox}>
+          <Text style={styles.infoLabel}>Faixa de preço</Text>
+          <Text style={styles.infoValue}>{item.priceLabel}</Text>
+          <Text style={styles.infoLabel}>Loja parceira</Text>
+          <Text style={styles.infoValue}>{item.partner}</Text>
+        </View>
+
+        <PrimaryButton label={`Ver na ${item.partner}`} onPress={() => void openPartner()} />
+      </ScrollView>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
-  title: { fontSize: 24, fontWeight: '600' },
+  content: { gap: spacing.md },
+  hero: { height: 160, borderRadius: radius.lg },
+  meta: { color: colors.primary, fontSize: 14, fontWeight: '700' },
+  name: { color: colors.text, fontSize: 28, fontWeight: '800' },
+  description: { color: colors.text, fontSize: 17, lineHeight: 26 },
+  infoBox: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    gap: spacing.xs,
+  },
+  infoLabel: { color: colors.textMuted, fontSize: 13 },
+  infoValue: { color: colors.text, fontSize: 17, fontWeight: '600', marginBottom: spacing.sm },
 });

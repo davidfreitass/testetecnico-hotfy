@@ -1,16 +1,53 @@
 import { router } from 'expo-router';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { ItemCard } from '@/components/ItemCard';
+import { PrimaryButton } from '@/components/PrimaryButton';
+import { Screen } from '@/components/Screen';
+import { colors, spacing } from '@/constants/theme';
+import { useRecommendation } from '@/hooks/useRecommendation';
+
+const FEATURED_COUNT = 3;
 
 export default function HomeScreen() {
+  const state = useRecommendation();
+
+  if (state.status === 'loading') {
+    return (
+      <Screen>
+        <ActivityIndicator color={colors.primary} />
+      </Screen>
+    );
+  }
+
+  const featured = state.status === 'ready' ? state.results.slice(0, FEATURED_COUNT) : [];
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Home (em construção)</Text>
-      <Button title="Refazer o quiz" onPress={() => router.replace('/quiz')} />
-    </View>
+    <Screen>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.title}>Loadout</Text>
+        <Text style={styles.subtitle}>Em destaque para você</Text>
+
+        {featured.map((entry) => (
+          <ItemCard
+            key={entry.item.id}
+            item={entry.item}
+            onPress={() => router.push({ pathname: '/item/[id]', params: { id: entry.item.id } })}
+          />
+        ))}
+
+        <View style={styles.actions}>
+          <PrimaryButton label="Ver último resultado" onPress={() => router.push('/result')} />
+          <PrimaryButton label="Refazer o quiz" variant="ghost" onPress={() => router.replace('/quiz')} />
+        </View>
+      </ScrollView>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
-  title: { fontSize: 24, fontWeight: '600' },
+  content: { gap: spacing.md },
+  title: { color: colors.primary, fontSize: 36, fontWeight: '800' },
+  subtitle: { color: colors.textMuted, fontSize: 16, marginBottom: spacing.sm },
+  actions: { marginTop: spacing.md, gap: spacing.sm },
 });
