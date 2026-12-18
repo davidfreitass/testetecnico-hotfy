@@ -47,3 +47,9 @@ example
 
 # notas de trabalho entre o David e o Claude (não vai para o GitHub)
 CLAUDE.md
+
+
+# credenciais e arquivos de configuração privados
+google-services.json
+credentials.json
+*.keystore
