@@ -9,9 +9,11 @@ import { Screen } from '@/components/Screen';
 import { colors, spacing } from '@/constants/theme';
 import { QUIZ_QUESTIONS } from '@/data/quiz';
 import { buildAnswers, type PartialAnswers } from '@/services/quiz';
+import { useAds } from '@/providers/AdsProvider';
 import { saveLastAnswers } from '@/services/storage';
 
 export default function QuizScreen() {
+  const { showInterstitialIfAllowed } = useAds();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<PartialAnswers>({});
 
@@ -29,7 +31,7 @@ export default function QuizScreen() {
     const complete = buildAnswers(updated);
     if (complete === null) return;
     await saveLastAnswers(complete);
-    router.replace('/result');
+    showInterstitialIfAllowed(() => router.replace('/result'));
   }
 
   return (

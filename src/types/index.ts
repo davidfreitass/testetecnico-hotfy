@@ -54,3 +54,14 @@ export type ScoredItem = {
   item: Item;
   score: number;
 };
+
+// O que o resto do app pode pedir ao módulo de anúncios.
+export type AdsApi = {
+  // Mostra o interstitial se a regra permitir; em qualquer caso chama `onDone`
+  // depois (quando o anúncio fecha, falha ou nem chega a aparecer).
+  showInterstitialIfAllowed: (onDone: () => void) => void;
+  // Mostra o App Open na abertura do app, se já estiver carregado.
+  showAppOpenOnLaunch: () => void;
+  // true quando o App Open já carregou ou falhou, ou o tempo máximo de espera acabou.
+  launchAdSettled: boolean;
+};

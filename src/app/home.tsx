@@ -1,16 +1,19 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AdBanner } from '@/components/AdBanner';
 import { ItemCard } from '@/components/ItemCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { colors, spacing } from '@/constants/theme';
 import { useRecommendation } from '@/hooks/useRecommendation';
+import { useAds } from '@/providers/AdsProvider';
 
 const FEATURED_COUNT = 3;
 
 export default function HomeScreen() {
   const state = useRecommendation();
+  const { showInterstitialIfAllowed } = useAds();
 
   if (state.status === 'loading') {
     return (
@@ -32,7 +35,11 @@ export default function HomeScreen() {
           <ItemCard
             key={entry.item.id}
             item={entry.item}
-            onPress={() => router.push({ pathname: '/item/[id]', params: { id: entry.item.id } })}
+            onPress={() =>
+              showInterstitialIfAllowed(() =>
+                router.push({ pathname: '/item/[id]', params: { id: entry.item.id } }),
+              )
+            }
           />
         ))}
 
@@ -41,6 +48,7 @@ export default function HomeScreen() {
           <PrimaryButton label="Refazer o quiz" variant="ghost" onPress={() => router.replace('/quiz')} />
         </View>
       </ScrollView>
+      <AdBanner />
     </Screen>
   );
 }

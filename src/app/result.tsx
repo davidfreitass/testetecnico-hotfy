@@ -1,14 +1,17 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
+import { AdBanner } from '@/components/AdBanner';
 import { ItemCard } from '@/components/ItemCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { colors, spacing } from '@/constants/theme';
 import { useRecommendation } from '@/hooks/useRecommendation';
+import { useAds } from '@/providers/AdsProvider';
 
 export default function ResultScreen() {
   const state = useRecommendation();
+  const { showInterstitialIfAllowed } = useAds();
 
   if (state.status === 'loading') {
     return (
@@ -38,7 +41,11 @@ export default function ResultScreen() {
           <ItemCard
             item={entry.item}
             featured={index === 0}
-            onPress={() => router.push({ pathname: '/item/[id]', params: { id: entry.item.id } })}
+            onPress={() =>
+              showInterstitialIfAllowed(() =>
+                router.push({ pathname: '/item/[id]', params: { id: entry.item.id } }),
+              )
+            }
           />
         )}
         ListFooterComponent={
@@ -48,6 +55,7 @@ export default function ResultScreen() {
           </View>
         }
       />
+      <AdBanner />
     </Screen>
   );
 }
