@@ -4,8 +4,10 @@ import type { ExpoConfig } from 'expo/config';
 // O ID do app no AdMob entra aqui porque é gravado no código nativo na hora do build.
 const admobAndroidAppId = process.env.ADMOB_ANDROID_APP_ID;
 
+// Só avisa (não interrompe): comandos como `eas init` leem esta config sem o .env local.
+// No build do EAS o valor vem do eas.json; localmente, do .env (copie o .env.example).
 if (admobAndroidAppId === undefined || admobAndroidAppId === '') {
-  throw new Error('Defina ADMOB_ANDROID_APP_ID no arquivo .env (copie o .env.example).');
+  console.warn('Aviso: ADMOB_ANDROID_APP_ID não definido. Veja o .env.example.');
 }
 
 const config: ExpoConfig = {
@@ -48,6 +50,13 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
     reactCompiler: true,
+  },
+  // Liga este código ao projeto na conta do Expo (EAS). Não é um segredo:
+  // é o identificador público do projeto e costuma ir para o Git.
+  extra: {
+    eas: {
+      projectId: '9f49f292-2b28-4fa2-b080-082717721898',
+    },
   },
 };
 
