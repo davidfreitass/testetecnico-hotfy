@@ -1,16 +1,72 @@
 import { router } from 'expo-router';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { OptionButton } from '@/components/OptionButton';
+import { PrimaryButton } from '@/components/PrimaryButton';
+import { ProgressBar } from '@/components/ProgressBar';
+import { Screen } from '@/components/Screen';
+import { colors, spacing } from '@/constants/theme';
+import { QUIZ_QUESTIONS } from '@/data/quiz';
+import { buildAnswers, type PartialAnswers } from '@/services/quiz';
+import { saveLastAnswers } from '@/services/storage';
 
 export default function QuizScreen() {
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<PartialAnswers>({});
+
+  const question = QUIZ_QUESTIONS[step];
+  const isLast = step === QUIZ_QUESTIONS.length - 1;
+
+  async function choose(value: string) {
+    const updated = { ...answers, [question.id]: value };
+    setAnswers(updated);
+
+    if (!isLast) {
+      setStep(step + 1);
+      return;
+    }
+    const complete = buildAnswers(updated);
+    if (complete === null) return;
+    await saveLastAnswers(complete);
+    router.replace('/result');
+  }
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Quiz (em construção)</Text>
-      <Button title="Ver resultado" onPress={() => router.replace('/result')} />
-    </View>
+    <Screen>
+      <View style={styles.header}>
+        <View style={styles.backSlot}>
+          {step > 0 && (
+            <PrimaryButton label="Voltar" variant="ghost" onPress={() => setStep(step - 1)} />
+          )}
+        </View>
+        <Text style={styles.counter}>
+          {step + 1} de {QUIZ_QUESTIONS.length}
+        </Text>
+      </View>
+
+      <ProgressBar current={step + 1} total={QUIZ_QUESTIONS.length} />
+
+      <Text style={styles.title}>{question.title}</Text>
+
+      <View style={styles.options}>
+        {question.options.map((option) => (
+          <OptionButton
+            key={option.value}
+            label={option.label}
+            selected={answers[question.id] === option.value}
+            onPress={() => void choose(option.value)}
+          />
+        ))}
+      </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
-  title: { fontSize: 24, fontWeight: '600' },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  backSlot: { minHeight: 52, justifyContent: 'center' },
+  counter: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
+  title: { color: colors.text, fontSize: 28, fontWeight: '800', marginVertical: spacing.lg },
+  options: { gap: spacing.md },
 });

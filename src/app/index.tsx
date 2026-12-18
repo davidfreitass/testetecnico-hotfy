@@ -2,6 +2,7 @@ import { Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { colors } from '@/constants/theme';
 import { hasSeenOnboarding, loadLastAnswers } from '@/services/storage';
 
 type Destination = '/onboarding' | '/quiz' | '/home';
@@ -32,6 +33,12 @@ export default function Splash() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
-  title: { fontSize: 32, fontWeight: '700' },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 16,
+    backgroundColor: colors.background,
+  },
+  title: { color: colors.primary, fontSize: 40, fontWeight: '800' },
 });
