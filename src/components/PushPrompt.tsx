@@ -14,7 +14,9 @@ export function PushPrompt() {
   useEffect(() => {
     async function check() {
       const [permission, seen] = await Promise.all([getPushPermission(), hasSeenPushPrompt()]);
-      setVisible(permission === 'undetermined' && !seen);
+      // No Android 13+, permissão ainda não pedida vem como 'denied' (e ainda dá para pedir),
+      // então o critério é: ainda não foi concedida e o cartão ainda não foi respondido.
+      setVisible(permission !== 'granted' && !seen);
     }
     void check();
   }, []);
