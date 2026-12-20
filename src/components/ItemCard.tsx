@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { ItemImage } from '@/components/ItemImage';
 import { colors, radius, spacing } from '@/constants/theme';
 import type { Item } from '@/types';
 
@@ -9,8 +10,7 @@ type Props = {
   onPress: () => void;
 };
 
-// Card de um item. A faixa colorida à esquerda usa a cor do item
-// (no lugar de imagem oficial, que pertence à Valve e às marcas).
+// Card de um item: foto (ou cor do item, se não houver foto) e informações.
 export function ItemCard({ item, featured = false, onPress }: Props) {
   return (
     <Pressable
@@ -18,7 +18,7 @@ export function ItemCard({ item, featured = false, onPress }: Props) {
       onPress={onPress}
       style={({ pressed }) => [styles.card, featured && styles.featured, pressed && styles.pressed]}
     >
-      <View style={[styles.accent, { backgroundColor: item.accentColor }]} />
+      <ItemImage item={item} style={featured ? styles.imageFeatured : styles.image} />
       <View style={styles.body}>
         {featured && <Text style={styles.badge}>MAIS INDICADO</Text>}
         <Text style={[styles.name, featured && styles.nameFeatured]}>{item.name}</Text>
@@ -33,16 +33,18 @@ export function ItemCard({ item, featured = false, onPress }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    flexDirection: 'row',
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
     overflow: 'hidden',
+    flexDirection: 'row',
+    alignItems: 'center',
   },
-  featured: { borderColor: colors.primary, borderWidth: 2 },
+  featured: { borderColor: colors.primary, borderWidth: 2, flexDirection: 'column', alignItems: 'stretch' },
   pressed: { opacity: 0.7 },
-  accent: { width: 8 },
+  image: { width: 96, height: 72 },
+  imageFeatured: { width: '100%', height: 180 },
   body: { flex: 1, padding: spacing.md, gap: spacing.xs },
   badge: { color: colors.primary, fontSize: 12, fontWeight: '800', letterSpacing: 1 },
   name: { color: colors.text, fontSize: 17, fontWeight: '700' },

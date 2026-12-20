@@ -44,7 +44,8 @@ export type Item = {
   styles: PlayStyle[]; // para quais estilos de jogo combina
   side: Side; // 'any' = serve para os dois lados
   visual: Visual;
-  accentColor: string; // cor usada no card (no lugar de imagem oficial)
+  imageUrl?: string; // foto do item (só as skins têm; carregada da internet)
+  accentColor: string; // cor de destaque do card e fundo quando não há foto
   partner: string; // nome da loja parceira
   url: string; // link externo
 };

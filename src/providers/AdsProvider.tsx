@@ -21,16 +21,27 @@ export function AdsProvider({ children }: { children: ReactNode }) {
 
   // Inicia o SDK de anúncios uma vez. Se falhar, o app segue sem anúncios.
   useEffect(() => {
+    console.log('[ads] ids:', env.admobAppOpenId, env.admobInterstitialId, env.admobBannerId);
     mobileAds()
       .initialize()
-      .then(() => setSdkReady(true))
-      .catch(() => setTimedOut(true));
+      .then((adapters) => {
+        console.log('[ads] SDK iniciado,', adapters.length, 'adaptadores');
+        setSdkReady(true);
+      })
+      .catch((error: unknown) => {
+        console.warn('[ads] SDK falhou ao iniciar:', error);
+        setTimedOut(true);
+      });
     const timer = setTimeout(() => setTimedOut(true), LAUNCH_AD_TIMEOUT_MS);
     return () => clearTimeout(timer);
   }, []);
 
   const appOpen = useAppOpenAdManager({ adUnitId: env.admobAppOpenId, autoLoad: sdkReady });
   const interstitial = useInterstitialAd({ adUnitId: env.admobInterstitialId, autoLoad: sdkReady });
+
+  useEffect(() => {
+    console.log('[ads] app open:', appOpen.status, '| interstitial:', interstitial.status);
+  }, [appOpen.status, interstitial.status]);
 
   // Quando o interstitial fecha (ou dá erro ao mostrar), continua a navegação que estava esperando
   // e já carrega o próximo anúncio.

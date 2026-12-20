@@ -8,6 +8,7 @@ export const ITEMS: Item[] = [
   {
     id: 'ak47-redline',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSI_-RHGavzedxuPUnFniykEtzsWWBzoyuIiifaAchDZUjTOZe4RC_w4buM-6z7wzbgokUyzK-0H08hRGDMA',
     name: 'AK-47 | Redline',
     category: 'Rifle',
     description:
@@ -19,11 +20,12 @@ export const ITEMS: Item[] = [
     visual: 'flashy',
     accentColor: '#E5383B',
     partner: 'Skinport',
-    url: 'https://skinport.com',
+    url: 'https://skinport.com/item/ak-47-redline-field-tested',
   },
   {
     id: 'ak47-slate',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiVI0POlPPNSMOKcCGKD0ud5vuBlcCW6khUz_W3Sytb4cCqTOFUpWJtzTOUD5hPsw9a0Yrnrs1SK3ooXzy6shilM5311o7FVYrIufmI',
     name: 'AK-47 | Slate',
     category: 'Rifle',
     description:
@@ -34,12 +36,13 @@ export const ITEMS: Item[] = [
     side: 'tr',
     visual: 'dark',
     accentColor: '#4A5568',
-    partner: 'DMarket',
-    url: 'https://dmarket.com',
+    partner: 'Skinport',
+    url: 'https://skinport.com/item/ak-47-slate-field-tested',
   },
   {
     id: 'm4a4-neo-noir',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6afBSLvWcMWmfyPxJvOhuRz39wE1142vSztmvInvBOgV0W5R1FLYNuxW4wIbgNrmx4g2Kj4tMmCX93zQJsHgJr0dqFw',
     name: 'M4A4 | Neo-Noir',
     category: 'Rifle',
     description:
@@ -50,12 +53,13 @@ export const ITEMS: Item[] = [
     side: 'ct',
     visual: 'flashy',
     accentColor: '#D946EF',
-    partner: 'CSFloat',
-    url: 'https://csfloat.com',
+    partner: 'Skinport',
+    url: 'https://skinport.com/item/m4a4-neo-noir-field-tested',
   },
   {
     id: 'usp-kill-confirmed',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLkjYbf7itX6vytbbZSI-WsG3SA_uV_vO1WTCa9kxQ1vjiBpYPwJiPTcFB2Xpp5TO5cskG9lYCxZu_jsVCL3o4Xnij23ClO5ik9tegFA_It8qHJz1aWe-uc160',
     name: 'USP-S | Kill Confirmed',
     category: 'Pistola',
     description:
@@ -67,11 +71,12 @@ export const ITEMS: Item[] = [
     visual: 'dark',
     accentColor: '#7C3AED',
     partner: 'Skinport',
-    url: 'https://skinport.com',
+    url: 'https://skinport.com/item/usp-s-kill-confirmed-field-tested',
   },
   {
     id: 'awp-asiimov',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk7uW-V6V-Kf2cGFidxOp_pewnF3nhxEt0sGnSzN76dH3GOg9xC8FyEORftRe-x9PuYurq71bW3d8UnjK-0H0YSTpMGQ',
     name: 'AWP | Asiimov',
     category: 'Sniper',
     description:
@@ -82,12 +87,13 @@ export const ITEMS: Item[] = [
     side: 'any',
     visual: 'flashy',
     accentColor: '#F97316',
-    partner: 'DMarket',
-    url: 'https://dmarket.com',
+    partner: 'Skinport',
+    url: 'https://skinport.com/item/awp-asiimov-field-tested',
   },
   {
     id: 'awp-atheris',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk7uW-V7JkMPWBMWuZxuZi_rZsS3zgzU8isW3dnIr6eHKfPVAhDpojEe9YsUW4xta1Nuzm5FDci4NbjXKpmWVQppo',
     name: 'AWP | Atheris',
     category: 'Sniper',
     description:
@@ -98,12 +104,13 @@ export const ITEMS: Item[] = [
     side: 'any',
     visual: 'classic',
     accentColor: '#16A34A',
-    partner: 'CSFloat',
-    url: 'https://csfloat.com',
+    partner: 'Skinport',
+    url: 'https://skinport.com/item/awp-atheris-field-tested',
   },
   {
     id: 'deagle-blaze',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL1m5fn8Sdk7vORbqhsLfWAMWuZxuZi_uI_TX6wxxkjsGXXnImsJ37COlUoWcByEOMOtxa5kdXmNu3htVPZjN1bjXKpkHLRfQU',
     name: 'Desert Eagle | Blaze',
     category: 'Pistola',
     description:
@@ -115,11 +122,12 @@ export const ITEMS: Item[] = [
     visual: 'flashy',
     accentColor: '#FACC15',
     partner: 'Skinport',
-    url: 'https://skinport.com',
+    url: 'https://skinport.com/item/desert-eagle-blaze-factory-new',
   },
   {
     id: 'karambit-fade',
     kind: 'skin',
+    imageUrl: 'https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL6kJ_m-B1Q7uCvZaZkNM-SD1iWwOpzj-1gSCGn20tztm_UyIn_JHKUbgYlWMcmQ-ZcskSwldS0MOnntAfd3YlMzH35jntXrnE8SOGRGG8',
     name: 'Karambit | Fade',
     category: 'Faca',
     description:
@@ -130,8 +138,8 @@ export const ITEMS: Item[] = [
     side: 'any',
     visual: 'flashy',
     accentColor: '#EC4899',
-    partner: 'DMarket',
-    url: 'https://dmarket.com',
+    partner: 'Skinport',
+    url: 'https://skinport.com/item/karambit-fade-factory-new',
   },
 
   // ---------- Periféricos ----------
@@ -149,7 +157,7 @@ export const ITEMS: Item[] = [
     visual: 'flashy',
     accentColor: '#06B6D4',
     partner: 'KaBuM!',
-    url: 'https://www.kabum.com.br',
+    url: 'https://www.kabum.com.br/busca/logitech-g203',
   },
   {
     id: 'razer-gigantus',
@@ -164,8 +172,8 @@ export const ITEMS: Item[] = [
     side: 'any',
     visual: 'dark',
     accentColor: '#22C55E',
-    partner: 'Pichau',
-    url: 'https://www.pichau.com.br',
+    partner: 'KaBuM!',
+    url: 'https://www.kabum.com.br/busca/razer-gigantus-v2',
   },
   {
     id: 'razer-deathadder',
@@ -181,7 +189,7 @@ export const ITEMS: Item[] = [
     visual: 'dark',
     accentColor: '#16A34A',
     partner: 'KaBuM!',
-    url: 'https://www.kabum.com.br',
+    url: 'https://www.kabum.com.br/busca/razer-deathadder-v3',
   },
   {
     id: 'hyperx-alloy',
@@ -196,8 +204,8 @@ export const ITEMS: Item[] = [
     side: 'any',
     visual: 'flashy',
     accentColor: '#EF4444',
-    partner: 'Pichau',
-    url: 'https://www.pichau.com.br',
+    partner: 'KaBuM!',
+    url: 'https://www.kabum.com.br/busca/hyperx-alloy-origins',
   },
   {
     id: 'hyperx-cloud-ii',
@@ -213,7 +221,7 @@ export const ITEMS: Item[] = [
     visual: 'classic',
     accentColor: '#DC2626',
     partner: 'KaBuM!',
-    url: 'https://www.kabum.com.br',
+    url: 'https://www.kabum.com.br/busca/hyperx-cloud-ii',
   },
   {
     id: 'logitech-superlight',
@@ -228,24 +236,24 @@ export const ITEMS: Item[] = [
     side: 'any',
     visual: 'dark',
     accentColor: '#38BDF8',
-    partner: 'Logitech G',
-    url: 'https://www.logitechg.com',
+    partner: 'KaBuM!',
+    url: 'https://www.kabum.com.br/busca/logitech-g-pro-x-superlight-2',
   },
   {
-    id: 'wooting-60he',
+    id: 'logitech-pro-tkl',
     kind: 'peripheral',
-    name: 'Teclado Wooting 60HE',
+    name: 'Teclado Logitech G Pro X TKL',
     category: 'Teclado',
     description:
-      'Teclas analógicas com rapid trigger, que ajudam a parar e atirar mais rápido. Compacto, abre espaço para o mouse.',
+      'Mecânico compacto, sem teclado numérico, que abre espaço para o mouse. Usado em torneios.',
     priceLabel: 'Faixa alta',
     budget: 'high',
     styles: ['entry', 'awper', 'lurker'],
     side: 'any',
     visual: 'dark',
     accentColor: '#A3A3A3',
-    partner: 'Wooting',
-    url: 'https://wooting.io',
+    partner: 'KaBuM!',
+    url: 'https://www.kabum.com.br/busca/logitech-g-pro-x-tkl',
   },
   {
     id: 'arctis-nova-pro',
@@ -260,7 +268,7 @@ export const ITEMS: Item[] = [
     side: 'any',
     visual: 'classic',
     accentColor: '#F97316',
-    partner: 'SteelSeries',
-    url: 'https://steelseries.com',
+    partner: 'KaBuM!',
+    url: 'https://www.kabum.com.br/busca/steelseries-arctis-nova-pro',
   },
 ];

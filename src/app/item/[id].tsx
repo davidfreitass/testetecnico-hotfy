@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { ItemImage } from '@/components/ItemImage';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { colors, radius, spacing } from '@/constants/theme';
@@ -28,7 +29,7 @@ export default function ItemDetailScreen() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={[styles.hero, { backgroundColor: item.accentColor }]} />
+        <ItemImage item={item} style={styles.hero} />
         <Text style={styles.meta}>
           {item.category} · {item.kind === 'skin' ? 'Skin' : 'Periférico'}
         </Text>
@@ -50,7 +51,7 @@ export default function ItemDetailScreen() {
 
 const styles = StyleSheet.create({
   content: { gap: spacing.md },
-  hero: { height: 160, borderRadius: radius.lg },
+  hero: { height: 220, borderRadius: radius.lg },
   meta: { color: colors.primary, fontSize: 14, fontWeight: '700' },
   name: { color: colors.text, fontSize: 28, fontWeight: '800' },
   description: { color: colors.text, fontSize: 17, lineHeight: 26 },
