@@ -5,7 +5,7 @@ import * as Notifications from 'expo-notifications';
 
 import { env } from '@/config/env';
 import { ITEMS } from '@/data/items';
-import { trackEvent } from '@/services/analytics';
+import { markAnalyticsReady, trackEvent } from '@/services/analytics';
 
 // Mapa "tela cadastrada no Console da Hotfy" -> rota do app.
 // A campanha de push manda `target_screen: item_detail` e `item_id`; só abrimos se o item existe.
@@ -53,6 +53,7 @@ const notificationsAdapter: PushNotificationsModule = {
 export async function initHotfy(): Promise<void> {
   if (env.hotfyApiKey === null) {
     console.warn('[hotfy] EXPO_PUBLIC_HOTFY_API_KEY não definida: SDK desligado.');
+    markAnalyticsReady();
     return;
   }
   try {
@@ -65,6 +66,9 @@ export async function initHotfy(): Promise<void> {
     console.log('[hotfy] SDK iniciado. anonymousId:', Hotfy.getAnonymousId());
   } catch (error: unknown) {
     console.warn('[hotfy] SDK falhou ao iniciar:', error);
+  } finally {
+    // Libera os eventos que estavam esperando (se o init falhou, cada envio apenas avisa).
+    markAnalyticsReady();
   }
 }
 
