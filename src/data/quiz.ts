@@ -90,6 +90,6 @@ export const GOAL_QUESTIONS: Record<PlayStyle, QuizQuestion> = {
 // Quais perguntas (e em que ordem) cada interesse percorre.
 export const QUIZ_FLOWS: Record<Interest, (keyof QuizAnswers)[]> = {
   skins: ['interest', 'style', 'side', 'budget', 'visual'],
-  peripherals: ['interest', 'style', 'goal', 'budget'],
+  peripherals: ['interest', 'style', 'goal', 'budget', 'visual'],
   both: ['interest', 'style', 'goal', 'budget', 'visual'],
 };

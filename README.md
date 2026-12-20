@@ -1,12 +1,12 @@
 # Loadout
 
-App vitrine de Counter-Strike feito para o desafio técnico da Hotfy. Um quiz de 5 perguntas descobre o perfil do jogador e recomenda **skins** e/ou **periféricos**, com o item mais indicado em destaque. Cada item leva a um link externo de parceiro (Skinport e KaBuM!).
+App vitrine de Counter-Strike feito para o desafio técnico da Hotfy. Um quiz de 5 perguntas (as perguntas mudam conforme o que a pessoa quer ver) descobre o perfil do jogador e recomenda **skins** e/ou **periféricos**, com o item mais indicado em destaque. Cada item leva a um link externo de parceiro (Skinport e KaBuM!).
 
 Stack: React Native + Expo (SDK 58) + TypeScript, Expo Router, AdMob, Firebase (push), SDK da Hotfy e Debug Console da Hotfy. Pacote Android: `com.hotfy.teste.david`.
 
 ## Fluxo do app
 
-Splash → Onboarding (só na primeira vez, 3 telas) → Quiz (5 perguntas, barra de progresso e botão voltar) → Resultado (lista ordenada, com destaque no mais indicado) → Detalhe (botão para o link externo) → Home (destaques, último resultado e refazer o quiz).
+Splash → Onboarding (só na primeira vez, 3 telas) → Home (logo e botão "Responder quiz") → Quiz (5 perguntas, barra de progresso e botão voltar) → Resultado (lista ordenada, com destaque no mais indicado) → Detalhe (botão para o link externo). Quem já fez o quiz, ao tocar em "Responder quiz", vê a tela "Seu último resultado" (destaques, último resultado e refazer o quiz).
 
 O onboarding visto e o último resultado ficam salvos no aparelho (AsyncStorage).
 
@@ -73,7 +73,7 @@ src/
 
 ## Como a recomendação funciona
 
-O quiz filtra o catálogo pelo tipo escolhido (skins, periféricos ou os dois) e soma pontos por item: estilo de jogo +3, lado +2, orçamento +3 (ou +1 na faixa vizinha) e visual +2. A lista é ordenada pela pontuação e o primeiro item é o destaque. O código está em `src/services/recommendation.ts`.
+A primeira pergunta define o caminho do quiz: **skins** (estilo, lado, orçamento, visual), **periféricos** e **os dois** (estilo, uma pergunta de objetivo que muda conforme o estilo, como "Quer atirar mais rápido?" para Entry ou "Quer ouvir melhor os passos?" para Lurker, orçamento e visual). Em todos os caminhos são 5 perguntas. O quiz filtra o catálogo pelo tipo escolhido e soma pontos por item: estilo de jogo +3, lado +2, orçamento +3 (ou +1 na faixa vizinha), visual +2 e, nos periféricos, +10 se a categoria é a do objetivo escolhido (+4 em "os dois", para skins e periféricos aparecerem misturados). Só pontuam as perguntas que foram feitas. A lista é ordenada pela pontuação e o primeiro item é o destaque. O código está em `src/services/recommendation.ts`.
 
 ## Eventos enviados à Hotfy
 
@@ -92,7 +92,7 @@ A receita de banner e interstitial também é enviada (`trackAdImpression`).
 
 - **App Open** na abertura do app. A logo fica 1,5 s na tela antes. Se o anúncio demorar mais de 4 s, o app segue sem ele.
 - **Interstitial** entre telas, com limite: a cada 2 transições e no mínimo 30 s entre um e outro.
-- **Banner** nas listas (Home e Resultado).
+- **Banner** nas listas (tela do último resultado e Resultado).
 - Qualquer falha de anúncio é ignorada: o app continua normal.
 
 ## Push (Firebase)

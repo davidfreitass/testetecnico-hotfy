@@ -13,13 +13,13 @@ export type Visual = 'flashy' | 'dark' | 'classic';
 export type PeripheralCategory = 'Mouse' | 'Mousepad' | 'Teclado' | 'Headset';
 
 // O perfil do usuário depois do quiz. As perguntas mudam conforme o interesse,
-// então `side`, `visual` e `goal` só existem quando a pergunta foi feita.
+// então `side` e `goal` só existem quando a pergunta foi feita.
 export type QuizAnswers = {
   interest: Interest;
   style: PlayStyle;
   budget: Budget;
   side?: Side; // só no caminho das skins
-  visual?: Visual; // skins e "os dois"
+  visual?: Visual; // todos os caminhos
   goal?: PeripheralCategory; // periféricos e "os dois"
 };
 
