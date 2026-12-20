@@ -1,5 +1,5 @@
 import { ITEMS } from '@/data/items';
-import type { Budget, Item, QuizAnswers, ScoredItem } from '@/types';
+import type { Budget, Item, QuizAnswers, ScoredItem, Side } from '@/types';
 
 // Quantos pontos cada resposta pode render. Ficam nomeados aqui em cima
 // para ajustar o peso de cada pergunta sem mexer na lógica.
@@ -9,6 +9,10 @@ const POINTS = {
   budgetExact: 3,
   budgetAdjacent: 1,
   visual: 2,
+  // Categoria do periférico que a pessoa quer melhorar. Peso alto para ela vir primeiro;
+  // em "os dois" o peso é menor para skins e periféricos aparecerem misturados.
+  goal: 10,
+  goalMixed: 4,
 } as const;
 
 const BUDGET_ORDER: Budget[] = ['low', 'mid', 'high'];
@@ -26,16 +30,20 @@ function budgetPoints(wanted: Budget, itemBudget: Budget): number {
 
 // Lado: bate se o item é do lado escolhido. Item "any" (serve para os dois)
 // e "Tanto faz" do usuário também contam como compatíveis.
-function sideMatches(wanted: QuizAnswers['side'], itemSide: Item['side']): boolean {
+function sideMatches(wanted: Side, itemSide: Item['side']): boolean {
   return wanted === 'any' || itemSide === 'any' || wanted === itemSide;
 }
 
 export function scoreItem(item: Item, answers: QuizAnswers): number {
   let score = 0;
   if (item.styles.includes(answers.style)) score += POINTS.style;
-  if (sideMatches(answers.side, item.side)) score += POINTS.side;
+  // Lado, visual e objetivo só pontuam quando a pergunta foi feita no quiz.
+  if (answers.side !== undefined && sideMatches(answers.side, item.side)) score += POINTS.side;
   score += budgetPoints(answers.budget, item.budget);
-  if (item.visual === answers.visual) score += POINTS.visual;
+  if (answers.visual !== undefined && item.visual === answers.visual) score += POINTS.visual;
+  if (item.kind === 'peripheral' && answers.goal !== undefined && item.category === answers.goal) {
+    score += answers.interest === 'both' ? POINTS.goalMixed : POINTS.goal;
+  }
   return score;
 }
 

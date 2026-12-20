@@ -9,14 +9,18 @@ export type PlayStyle = 'entry' | 'lurker' | 'awper' | 'igl';
 export type Side = 'tr' | 'ct' | 'any';
 export type Budget = 'low' | 'mid' | 'high';
 export type Visual = 'flashy' | 'dark' | 'classic';
+// O que a pessoa quer melhorar nos periféricos (é a categoria do item).
+export type PeripheralCategory = 'Mouse' | 'Mousepad' | 'Teclado' | 'Headset';
 
-// O perfil completo do usuário depois de responder as 5 perguntas.
+// O perfil do usuário depois do quiz. As perguntas mudam conforme o interesse,
+// então `side`, `visual` e `goal` só existem quando a pergunta foi feita.
 export type QuizAnswers = {
   interest: Interest;
   style: PlayStyle;
-  side: Side;
   budget: Budget;
-  visual: Visual;
+  side?: Side; // só no caminho das skins
+  visual?: Visual; // skins e "os dois"
+  goal?: PeripheralCategory; // periféricos e "os dois"
 };
 
 // Uma opção de resposta (o que aparece no botão e o valor que ela guarda).

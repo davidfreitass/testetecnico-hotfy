@@ -1,9 +1,8 @@
-import type { QuizQuestion } from '@/types';
+import type { Interest, PlayStyle, QuizAnswers, QuizQuestion } from '@/types';
 
-// As 5 perguntas do quiz, na ordem em que aparecem.
-// O `id` de cada uma é o campo de QuizAnswers que ela preenche.
-export const QUIZ_QUESTIONS: QuizQuestion[] = [
-  {
+// Perguntas que não dependem de resposta anterior (exceto a do objetivo, abaixo).
+export const FIXED_QUESTIONS: Record<Exclude<keyof QuizAnswers, 'goal'>, QuizQuestion> = {
+  interest: {
     id: 'interest',
     title: 'O que você quer ver?',
     options: [
@@ -12,7 +11,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       { value: 'both', label: 'Os dois' },
     ],
   },
-  {
+  style: {
     id: 'style',
     title: 'Qual é o seu estilo de jogo?',
     options: [
@@ -22,7 +21,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       { value: 'igl', label: 'IGL ou suporte' },
     ],
   },
-  {
+  side: {
     id: 'side',
     title: 'Qual lado você prefere?',
     options: [
@@ -31,7 +30,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       { value: 'any', label: 'Tanto faz' },
     ],
   },
-  {
+  budget: {
     id: 'budget',
     title: 'Quanto pretende gastar?',
     options: [
@@ -40,7 +39,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       { value: 'high', label: 'Acima de R$ 500' },
     ],
   },
-  {
+  visual: {
     id: 'visual',
     title: 'Qual visual combina com você?',
     options: [
@@ -49,4 +48,48 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       { value: 'classic', label: 'Clássico' },
     ],
   },
-];
+};
+
+// A pergunta do objetivo muda conforme o estilo de jogo. O valor de cada
+// opção é a categoria do periférico que ela leva a recomendar.
+export const GOAL_QUESTIONS: Record<PlayStyle, QuizQuestion> = {
+  entry: {
+    id: 'goal',
+    title: 'Quer atirar mais rápido?',
+    options: [
+      { value: 'Mouse', label: 'Sim, quero um mouse melhor' },
+      { value: 'Teclado', label: 'Quero reagir mais rápido no teclado' },
+    ],
+  },
+  lurker: {
+    id: 'goal',
+    title: 'Quer ouvir melhor os passos?',
+    options: [
+      { value: 'Headset', label: 'Sim, quero um headset melhor' },
+      { value: 'Teclado', label: 'Quero mais controle de movimento' },
+    ],
+  },
+  awper: {
+    id: 'goal',
+    title: 'Quer mais precisão na mira?',
+    options: [
+      { value: 'Mouse', label: 'Sim, quero um mouse melhor' },
+      { value: 'Mousepad', label: 'Quero mais controle e deslize' },
+    ],
+  },
+  igl: {
+    id: 'goal',
+    title: 'Quer se comunicar melhor com o time?',
+    options: [
+      { value: 'Headset', label: 'Sim, quero um headset melhor' },
+      { value: 'Teclado', label: 'Quero mais conforto em partidas longas' },
+    ],
+  },
+};
+
+// Quais perguntas (e em que ordem) cada interesse percorre.
+export const QUIZ_FLOWS: Record<Interest, (keyof QuizAnswers)[]> = {
+  skins: ['interest', 'style', 'side', 'budget', 'visual'],
+  peripherals: ['interest', 'style', 'goal', 'budget'],
+  both: ['interest', 'style', 'goal', 'budget', 'visual'],
+};

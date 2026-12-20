@@ -7,8 +7,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { colors, spacing } from '@/constants/theme';
-import { QUIZ_QUESTIONS } from '@/data/quiz';
-import { buildAnswers, type PartialAnswers } from '@/services/quiz';
+import { buildAnswers, getFlow, getQuestion, type PartialAnswers } from '@/services/quiz';
 import { useAds } from '@/providers/AdsProvider';
 import { trackEvent } from '@/services/analytics';
 import { saveLastAnswers } from '@/services/storage';
@@ -18,8 +17,10 @@ export default function QuizScreen() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<PartialAnswers>({});
 
-  const question = QUIZ_QUESTIONS[step];
-  const isLast = step === QUIZ_QUESTIONS.length - 1;
+  // O caminho do quiz muda conforme o que a pessoa quer ver (skins, periféricos ou os dois).
+  const flow = getFlow(answers);
+  const question = getQuestion(flow[step], answers);
+  const isLast = step === flow.length - 1;
 
   async function choose(value: string) {
     trackEvent('quiz_answered', { question: question.id, answer: value, step: step + 1 });
@@ -45,11 +46,11 @@ export default function QuizScreen() {
           )}
         </View>
         <Text style={styles.counter}>
-          {step + 1} de {QUIZ_QUESTIONS.length}
+          {step + 1} de {flow.length}
         </Text>
       </View>
 
-      <ProgressBar current={step + 1} total={QUIZ_QUESTIONS.length} />
+      <ProgressBar current={step + 1} total={flow.length} />
 
       <Text style={styles.title}>{question.title}</Text>
 
