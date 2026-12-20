@@ -8,6 +8,9 @@ import { useAds } from '@/providers/AdsProvider';
 import { getLaunchPushPath } from '@/services/hotfy';
 import { hasSeenOnboarding, loadLastAnswers } from '@/services/storage';
 
+// Tempo mínimo que a logo fica na tela antes de abrir anúncio ou navegar.
+const MIN_SPLASH_MS = 1500;
+
 type Destination = '/onboarding' | '/quiz' | '/home';
 
 // Splash: é a primeira rota. Enquanto lê o que está salvo no aparelho e espera o
@@ -16,7 +19,14 @@ type Destination = '/onboarding' | '/quiz' | '/home';
 export default function Splash() {
   const { launchAdSettled, showAppOpenOnLaunch } = useAds();
   const [destination, setDestination] = useState<Destination | null>(null);
+  const [minTimePassed, setMinTimePassed] = useState(false);
   const started = useRef(false);
+
+  // A logo fica visível por pelo menos 1,5 s antes de qualquer anúncio abrir.
+  useEffect(() => {
+    const timer = setTimeout(() => setMinTimePassed(true), MIN_SPLASH_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     async function decide() {
@@ -31,7 +41,7 @@ export default function Splash() {
   // Quando o destino está decidido e o anúncio terminou de carregar (ou falhou): oferece o
   // App Open uma única vez e segue a navegação.
   useEffect(() => {
-    if (destination === null || !launchAdSettled || started.current) return;
+    if (destination === null || !launchAdSettled || !minTimePassed || started.current) return;
     started.current = true;
     showAppOpenOnLaunch();
 
@@ -42,7 +52,7 @@ export default function Splash() {
       if (pushPath !== null && target === '/home') router.push(pushPath as Href);
     }
     void leave(destination);
-  }, [destination, launchAdSettled, showAppOpenOnLaunch]);
+  }, [destination, launchAdSettled, minTimePassed, showAppOpenOnLaunch]);
 
   return (
     <View style={styles.container}>
