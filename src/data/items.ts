@@ -146,6 +146,7 @@ export const ITEMS: Item[] = [
   {
     id: 'logitech-g203',
     kind: 'peripheral',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/sync_mirakl/166771/medium/Mouse-Logitech-Gamer-G203-Lightsync-RGB-Com-Fio-USB-8000-DPI_1796816638.jpg',
     name: 'Mouse Logitech G203',
     category: 'Mouse',
     description:
@@ -162,6 +163,7 @@ export const ITEMS: Item[] = [
   {
     id: 'razer-gigantus',
     kind: 'peripheral',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/117219/mousepad-gamer-razer-gigantus-v2-grande-450x400mm-preto-rz02-03330300-r3u1_1597329203_m.jpg',
     name: 'Mousepad Razer Gigantus V2',
     category: 'Mousepad',
     description:
@@ -178,6 +180,7 @@ export const ITEMS: Item[] = [
   {
     id: 'razer-deathadder',
     kind: 'peripheral',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/988975/mouse-gamer-razer-deathadder-v3-30-000dpi-preto-rz01-04640100_1771533909_m.jpg',
     name: 'Mouse Razer DeathAdder V3',
     category: 'Mouse',
     description:
@@ -194,7 +197,8 @@ export const ITEMS: Item[] = [
   {
     id: 'hyperx-alloy',
     kind: 'peripheral',
-    name: 'Teclado HyperX Alloy Origins',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/105009/teclado-mecanico-gamer-hyperx-alloy-origins-core-rgb-hx-kb7rdx-br_1574693479_m.jpg',
+    name: 'Teclado HyperX Alloy Origins Core',
     category: 'Teclado',
     description:
       'Mecânico com resposta rápida e iluminação RGB. Boa base para strafe e troca rápida de armas.',
@@ -205,27 +209,29 @@ export const ITEMS: Item[] = [
     visual: 'flashy',
     accentColor: '#EF4444',
     partner: 'KaBuM!',
-    url: 'https://www.kabum.com.br/busca/hyperx-alloy-origins',
+    url: 'https://www.kabum.com.br/busca/hyperx-alloy-origins-core',
   },
   {
-    id: 'hyperx-cloud-ii',
+    id: 'hyperx-cloud-iii',
     kind: 'peripheral',
-    name: 'Headset HyperX Cloud II',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/1023163/headset-gamer-sem-fio-hyperx-cloud-iii-s-dts-headphone-x-bateria-ate-120h-preto-a59yzaa_1777991355_m.jpg',
+    name: 'Headset HyperX Cloud III S',
     category: 'Headset',
     description:
-      'Som direcional para ouvir passos e conforto para longas partidas. Muito usado em comunicação de time.',
-    priceLabel: 'Faixa média',
-    budget: 'mid',
+      'Sem fio, com som direcional e bateria para longas sessões. Bom para ouvir passos e falar com o time.',
+    priceLabel: 'Faixa alta',
+    budget: 'high',
     styles: ['lurker', 'igl'],
     side: 'any',
     visual: 'classic',
     accentColor: '#DC2626',
     partner: 'KaBuM!',
-    url: 'https://www.kabum.com.br/busca/hyperx-cloud-ii',
+    url: 'https://www.kabum.com.br/busca/hyperx-cloud-iii-s',
   },
   {
     id: 'logitech-superlight',
     kind: 'peripheral',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/sync_mirakl/533685/medium/Mouse-Logitech-G-Pro-X-Superlight-2-Sem-Fio-Rosa-910-006796_1796993923.jpg',
     name: 'Mouse Logitech G Pro X Superlight 2',
     category: 'Mouse',
     description:
@@ -242,6 +248,7 @@ export const ITEMS: Item[] = [
   {
     id: 'logitech-pro-tkl',
     kind: 'peripheral',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/703012/teclado-gamer-logitech-g-pro-x-tkl-rapid-switches-magnetico-analogicos-modo-rapid-trigger-layout-us-preto-920-013131_1779715812_m.jpg',
     name: 'Teclado Logitech G Pro X TKL',
     category: 'Teclado',
     description:
@@ -258,6 +265,7 @@ export const ITEMS: Item[] = [
   {
     id: 'arctis-nova-pro',
     kind: 'peripheral',
+    imageUrl: 'https://images.kabum.com.br/produtos/fotos/sync_mirakl/1059398/medium/Headset-Steelseries-Arctis-Nova-Pro-Omni-Wireless-Cor-resolution-Blue_1784639917.png',
     name: 'Headset SteelSeries Arctis Nova Pro',
     category: 'Headset',
     description:
