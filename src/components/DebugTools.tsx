@@ -23,6 +23,15 @@ const actions: DebugAction[] = [
     },
   },
   {
+    label: 'Enviar eventos',
+    revealLogs: true,
+    onPress: async () => {
+      // O SDK envia em lotes; este botão força o envio dos eventos que estão na fila.
+      await Hotfy.flush();
+      console.info('[debug] eventos enviados (veja a aba Network)');
+    },
+  },
+  {
     label: 'Limpar dados',
     revealLogs: true,
     onPress: async () => {
