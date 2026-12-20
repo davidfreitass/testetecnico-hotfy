@@ -50,6 +50,11 @@ const config: ExpoConfig = {
     ],
     ['react-native-google-mobile-ads', { androidAppId: admobAndroidAppId }],
     'expo-notifications',
+    // Sem minificação (R8) no release: com ela, o WorkManager/Room quebrava na abertura do app.
+    [
+      'expo-build-properties',
+      { android: { enableMinifyInReleaseBuilds: false, enableShrinkResourcesInReleaseBuilds: false } },
+    ],
   ],
   experiments: {
     typedRoutes: true,
