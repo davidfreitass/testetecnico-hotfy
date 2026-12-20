@@ -66,3 +66,24 @@ export type AdsApi = {
   // true quando o App Open já carregou ou falhou, ou o tempo máximo de espera acabou.
   launchAdSettled: boolean;
 };
+
+// Eventos registrados no SDK da Hotfy (CDP). Os nomes ficam num lugar só.
+export type AnalyticsEventName =
+  | 'onboarding_started'
+  | 'onboarding_completed'
+  | 'quiz_answered'
+  | 'result_shown'
+  | 'external_link_clicked'
+  | 'push_opened';
+
+export type AnalyticsProps = Record<string, string | number | boolean>;
+
+// Receita de uma impressão paga de anúncio (enviada ao CDP).
+export type AdRevenue = {
+  format: 'banner' | 'interstitial';
+  adUnitId: string | null;
+  value: number; // valor na moeda do anúncio
+  currency: string;
+  precision: string;
+  valueMicros?: string | null; // valor exato em micros, quando o AdMob informa
+};

@@ -10,6 +10,7 @@ import { colors, spacing } from '@/constants/theme';
 import { QUIZ_QUESTIONS } from '@/data/quiz';
 import { buildAnswers, type PartialAnswers } from '@/services/quiz';
 import { useAds } from '@/providers/AdsProvider';
+import { trackEvent } from '@/services/analytics';
 import { saveLastAnswers } from '@/services/storage';
 
 export default function QuizScreen() {
@@ -21,6 +22,7 @@ export default function QuizScreen() {
   const isLast = step === QUIZ_QUESTIONS.length - 1;
 
   async function choose(value: string) {
+    trackEvent('quiz_answered', { question: question.id, answer: value, step: step + 1 });
     const updated = { ...answers, [question.id]: value };
     setAnswers(updated);
 

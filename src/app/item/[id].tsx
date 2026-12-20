@@ -7,6 +7,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { colors, radius, spacing } from '@/constants/theme';
 import { ITEMS } from '@/data/items';
+import { trackEvent } from '@/services/analytics';
 
 export default function ItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,6 +24,7 @@ export default function ItemDetailScreen() {
   // Abre o site do parceiro dentro do app (aba do navegador do sistema).
   async function openPartner() {
     if (item === undefined) return;
+    trackEvent('external_link_clicked', { item_id: item.id, partner: item.partner, url: item.url });
     await WebBrowser.openBrowserAsync(item.url);
   }
 

@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { colors, spacing } from '@/constants/theme';
 import { ONBOARDING_SLIDES } from '@/data/onboarding';
+import { trackEvent } from '@/services/analytics';
 import { markOnboardingSeen } from '@/services/storage';
 
 export default function OnboardingScreen() {
@@ -13,21 +14,26 @@ export default function OnboardingScreen() {
   const slide = ONBOARDING_SLIDES[index];
   const isLast = index === ONBOARDING_SLIDES.length - 1;
 
+  useEffect(() => {
+    trackEvent('onboarding_started');
+  }, []);
+
   // Terminar (ou pular) grava que o onboarding foi visto e segue para o quiz.
-  async function finish() {
+  async function finish(skipped: boolean) {
+    trackEvent('onboarding_completed', { skipped, last_slide: index + 1 });
     await markOnboardingSeen();
     router.replace('/quiz');
   }
 
   function next() {
-    if (isLast) void finish();
+    if (isLast) void finish(false);
     else setIndex(index + 1);
   }
 
   return (
     <Screen>
       <View style={styles.skipRow}>
-        {!isLast && <PrimaryButton label="Pular" variant="ghost" onPress={() => void finish()} />}
+        {!isLast && <PrimaryButton label="Pular" variant="ghost" onPress={() => void finish(true)} />}
       </View>
 
       <View style={styles.body}>

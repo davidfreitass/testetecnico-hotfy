@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react';
 
 import { env } from '@/config/env';
+import { trackAdRevenue } from '@/services/analytics';
 import {
   evaluateTransition,
   initialPolicyState,
@@ -42,6 +43,20 @@ export function AdsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     console.log('[ads] app open:', appOpen.status, '| interstitial:', interstitial.status);
   }, [appOpen.status, interstitial.status]);
+
+  // Cada impressão paga do interstitial vira um evento de receita no CDP da Hotfy.
+  const { revenue } = interstitial;
+  useEffect(() => {
+    if (revenue === null) return;
+    trackAdRevenue({
+      format: 'interstitial',
+      adUnitId: env.admobInterstitialId,
+      value: revenue.value,
+      currency: revenue.currency,
+      precision: String(revenue.precision),
+      valueMicros: revenue.valueMicros,
+    });
+  }, [revenue]);
 
   // Quando o interstitial fecha (ou dá erro ao mostrar), continua a navegação que estava esperando
   // e já carrega o próximo anúncio.
