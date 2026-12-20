@@ -1,4 +1,4 @@
-import mobileAds, { useAppOpenAdManager, useInterstitialAd } from 'react-native-google-mobile-ads';
+import mobileAds, { useAppOpenAd, useInterstitialAd } from 'react-native-google-mobile-ads';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -37,7 +37,10 @@ export function AdsProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, []);
 
-  const appOpen = useAppOpenAdManager({ adUnitId: env.admobAppOpenId, autoLoad: sdkReady });
+  // Usamos o hook simples (e não o "manager"): o manager mostraria um App Open sozinho a cada
+  // volta do segundo plano. O PDF pede o App Open só na abertura do app, então quem manda mostrar
+  // é o Splash, uma vez por abertura.
+  const appOpen = useAppOpenAd({ adUnitId: env.admobAppOpenId, autoLoad: sdkReady });
   const interstitial = useInterstitialAd({ adUnitId: env.admobInterstitialId, autoLoad: sdkReady });
 
   useEffect(() => {
@@ -93,13 +96,14 @@ export function AdsProvider({ children }: { children: ReactNode }) {
   const launchAdSettled =
     timedOut || ['loaded', 'no-fill', 'error', 'showing', 'closed'].includes(appOpen.status);
 
+  const { status: appOpenStatus, show: showAppOpen } = appOpen;
+  const showAppOpenOnLaunch = useCallback(() => {
+    if (appOpenStatus === 'loaded') showAppOpen();
+  }, [appOpenStatus, showAppOpen]);
+
   const api = useMemo<AdsApi>(
-    () => ({
-      showInterstitialIfAllowed,
-      showAppOpenOnLaunch: appOpen.showAdIfAvailable,
-      launchAdSettled,
-    }),
-    [showInterstitialIfAllowed, appOpen.showAdIfAvailable, launchAdSettled],
+    () => ({ showInterstitialIfAllowed, showAppOpenOnLaunch, launchAdSettled }),
+    [showInterstitialIfAllowed, showAppOpenOnLaunch, launchAdSettled],
   );
 
   return <AdsContext.Provider value={api}>{children}</AdsContext.Provider>;
