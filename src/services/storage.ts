@@ -6,6 +6,7 @@ import type { QuizAnswers } from '@/types';
 const KEYS = {
   onboardingSeen: 'loadout:onboardingSeen',
   lastAnswers: 'loadout:lastAnswers',
+  pushPromptSeen: 'loadout:pushPromptSeen',
 } as const;
 
 export async function hasSeenOnboarding(): Promise<boolean> {
@@ -14,6 +15,14 @@ export async function hasSeenOnboarding(): Promise<boolean> {
 
 export async function markOnboardingSeen(): Promise<void> {
   await AsyncStorage.setItem(KEYS.onboardingSeen, 'true');
+}
+
+export async function hasSeenPushPrompt(): Promise<boolean> {
+  return (await AsyncStorage.getItem(KEYS.pushPromptSeen)) === 'true';
+}
+
+export async function markPushPromptSeen(): Promise<void> {
+  await AsyncStorage.setItem(KEYS.pushPromptSeen, 'true');
 }
 
 // Guardamos as respostas (e não a lista pronta): é pouco dado e o resultado

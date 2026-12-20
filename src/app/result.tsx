@@ -1,17 +1,27 @@
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { AdBanner } from '@/components/AdBanner';
 import { ItemCard } from '@/components/ItemCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { PushPrompt } from '@/components/PushPrompt';
 import { Screen } from '@/components/Screen';
 import { colors, spacing } from '@/constants/theme';
 import { useRecommendation } from '@/hooks/useRecommendation';
 import { useAds } from '@/providers/AdsProvider';
+import { trackEvent } from '@/services/analytics';
 
 export default function ResultScreen() {
   const state = useRecommendation();
   const { showInterstitialIfAllowed } = useAds();
+  const results = state.status === 'ready' ? state.results : null;
+
+  // Registra o resultado exibido (uma vez por abertura da tela).
+  useEffect(() => {
+    if (results === null || results.length === 0) return;
+    trackEvent('result_shown', { top_item: results[0].item.id, item_count: results.length });
+  }, [results]);
 
   if (state.status === 'loading') {
     return (
@@ -35,7 +45,12 @@ export default function ResultScreen() {
       <FlatList
         data={state.results}
         keyExtractor={(entry) => entry.item.id}
-        ListHeaderComponent={<Text style={styles.title}>Seu loadout ideal</Text>}
+        ListHeaderComponent={
+          <View>
+            <Text style={styles.title}>Seu loadout ideal</Text>
+            <PushPrompt />
+          </View>
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         renderItem={({ item: entry, index }) => (
           <ItemCard

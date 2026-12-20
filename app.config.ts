@@ -30,6 +30,9 @@ const config: ExpoConfig = {
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // Config do Firebase (push). No build do EAS o caminho vem da variável GOOGLE_SERVICES_JSON;
+    // localmente, é o arquivo na raiz do projeto (que não vai para o Git).
+    googleServicesFile: process.env.GOOGLE_SERVICES_JSON ?? './google-services.json',
   },
   web: {
     output: 'server',
@@ -46,6 +49,7 @@ const config: ExpoConfig = {
       },
     ],
     ['react-native-google-mobile-ads', { androidAppId: admobAndroidAppId }],
+    'expo-notifications',
   ],
   experiments: {
     typedRoutes: true,

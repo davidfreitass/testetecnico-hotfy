@@ -1,20 +1,22 @@
-import { Redirect } from 'expo-router';
+import { router } from 'expo-router';
+import type { Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '@/constants/theme';
 import { useAds } from '@/providers/AdsProvider';
+import { getLaunchPushPath } from '@/services/hotfy';
 import { hasSeenOnboarding, loadLastAnswers } from '@/services/storage';
 
 type Destination = '/onboarding' | '/quiz' | '/home';
 
 // Splash: é a primeira rota. Enquanto lê o que está salvo no aparelho e espera o
 // App Open carregar (com limite de tempo), mostra a abertura; depois segue para o lugar certo.
+// Se o app foi aberto ao tocar numa push, abre também a tela do item indicado.
 export default function Splash() {
   const { launchAdSettled, showAppOpenOnLaunch } = useAds();
   const [destination, setDestination] = useState<Destination | null>(null);
-  const [ready, setReady] = useState(false);
-  const adOffered = useRef(false);
+  const started = useRef(false);
 
   useEffect(() => {
     async function decide() {
@@ -26,16 +28,21 @@ export default function Splash() {
     void decide();
   }, []);
 
-  // Quando o destino está decidido e o anúncio terminou de carregar (ou falhou), oferece o
-  // App Open uma única vez e libera a navegação.
+  // Quando o destino está decidido e o anúncio terminou de carregar (ou falhou): oferece o
+  // App Open uma única vez e segue a navegação.
   useEffect(() => {
-    if (destination === null || !launchAdSettled || adOffered.current) return;
-    adOffered.current = true;
+    if (destination === null || !launchAdSettled || started.current) return;
+    started.current = true;
     showAppOpenOnLaunch();
-    setReady(true);
-  }, [destination, launchAdSettled, showAppOpenOnLaunch]);
 
-  if (ready && destination !== null) return <Redirect href={destination} />;
+    async function leave(target: Destination) {
+      const pushPath = await getLaunchPushPath();
+      router.replace(target);
+      // Só empilha o item da push para quem já fez o quiz (a Home fica por baixo).
+      if (pushPath !== null && target === '/home') router.push(pushPath as Href);
+    }
+    void leave(destination);
+  }, [destination, launchAdSettled, showAppOpenOnLaunch]);
 
   return (
     <View style={styles.container}>

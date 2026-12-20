@@ -8,7 +8,8 @@
         "ADMOB_ANDROID_APP_ID": "ca-app-pub-3940256099942544~3347511713",
         "EXPO_PUBLIC_ADMOB_APP_OPEN_ID": "ca-app-pub-3940256099942544/9257395921",
         "EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID": "ca-app-pub-3940256099942544/1033173712",
-        "EXPO_PUBLIC_ADMOB_BANNER_ID": "ca-app-pub-3940256099942544/6300978111"
+        "EXPO_PUBLIC_ADMOB_BANNER_ID": "ca-app-pub-3940256099942544/6300978111",
+        "EXPO_PUBLIC_DEBUG_CONSOLE": "true"
       }
     },
     "development": {
@@ -17,17 +18,20 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      }
+      },
+      "environment": "development"
     },
     "preview": {
       "extends": "base",
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      }
+      },
+      "environment": "preview"
     },
     "production": {
-      "extends": "base"
+      "extends": "base",
+      "environment": "production"
     }
   },
   "submit": {
